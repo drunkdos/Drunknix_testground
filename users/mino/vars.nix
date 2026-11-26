@@ -10,8 +10,8 @@
   };
 
   cursor = {
-    name = "graphite-light";
-    packagePath = [ "graphite-cursors" ];
-    size = 36;
+    name = "phinger-cursors-light";
+    packagePath = [ "phinger-cursors" ];
+    size = 32;
   };
 }
