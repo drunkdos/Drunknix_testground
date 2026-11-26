@@ -1,8 +1,8 @@
 {config, lib, pkgs, pkgs-unstable,inputs, ...}:
 {
   imports = [
-    ../animesaturn.nix
-    ./zen.nix
+  #  ../animesaturn.nix
+  #  ./zen.nix
   ];
 
   # List packages installed in system profile. To search, run:
