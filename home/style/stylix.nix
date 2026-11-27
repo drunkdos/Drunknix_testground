@@ -1,7 +1,10 @@
 { config, lib, pkgs, inputs, userSettings, stylix, ... }:
 
 let
-  themePath = "../../../themes/palettes/${userSettings.theme}.yaml";
+  themePath = ../../themes/palettes + "/${userSettings.theme}.yaml";
+  wallpaperSource = ../../themes/wallpapers;
+  wallpaperScript = wallpaperSource + "/convert.sh";
+  paletteFingerprint = builtins.hashString "sha256" (builtins.toJSON config.lib.stylix.colors);
 
 in
 {
@@ -13,7 +16,7 @@ in
   stylix.enable = true;
   stylix.autoEnable = true;
   stylix.polarity = userSettings.polarity;
-  stylix.base16Scheme = ./. + themePath;
+  stylix.base16Scheme = themePath;
 
   stylix.targets = {
     fuzzel.enable = false;
@@ -47,6 +50,11 @@ in
   };
 
   home.file = {
+    "Pictures/Wallpaper".source = wallpaperSource;
+    ".local/bin/gowall-convert-wallpapers" = {
+      source = wallpaperScript;
+      executable = true;
+    };
     ".config/stylix/color.css".text = import ./color.nix {
       colors = config.lib.stylix.colors.withHashtag;
     };
@@ -68,6 +76,18 @@ in
     };
 
    };
+
+  home.activation.generateStylixWallpapers =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      palette_stamp="$HOME/.cache/gowall/stylix-palette"
+      if [ ! -f "$palette_stamp" ] \
+        || [ "$(cat "$palette_stamp")" != "${paletteFingerprint}" ]; then
+        mkdir -p "$(dirname "$palette_stamp")"
+        GOWALL_BIN="${pkgs.gowall}/bin/gowall" \
+          "${pkgs.bash}/bin/bash" "${wallpaperScript}"
+        printf '%s\\n' "${paletteFingerprint}" > "$palette_stamp"
+      fi
+    '';
 
 
   home.activation.setKdeIconTheme =

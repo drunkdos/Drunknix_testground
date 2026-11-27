@@ -1,7 +1,7 @@
 { lib, pkgs, inputs, userSettings, stylix,... }:
 
 let
-  themePath = "../../../themes/palettes/${userSettings.theme}.yaml";
+  themePath = ../../themes/palettes + "/${userSettings.theme}.yaml";
 in
 {
   imports = [
@@ -11,7 +11,7 @@ in
   stylix.enable = true;
   stylix.autoEnable = true;
   stylix.polarity = userSettings.polarity;
-  stylix.base16Scheme = ./. + themePath;
+  stylix.base16Scheme = themePath;
   stylix.fonts = {
     sizes = {
       applications = 12;

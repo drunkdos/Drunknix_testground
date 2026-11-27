@@ -1,6 +1,7 @@
 { config, lib, pkgs, inputs, userSettings, stylix, ... }:
 let
   theme = "stylix";
+  wallpaperDirectory = "${config.home.homeDirectory}/Pictures/wall";
 in
 
 {
@@ -11,10 +12,25 @@ in
 
     programs.noctalia = {
       enable = true;
-       settings.theme = {
+      settings = {
+        theme = {
           source = "custom";
           custom_palette = theme;
         };
+
+        wallpaper = {
+          directory = wallpaperDirectory;
+          per_monitor_directories = true;
+          automation = {
+            enabled = true;
+            recursive = false;
+          };
+          monitor = {
+            DP-1.directory = "${wallpaperDirectory}/Monitor1";
+            DP-2.directory = "${wallpaperDirectory}/Monitor2";
+          };
+        };
+      };
 
     customPalettes.${theme}.dark = with config.lib.stylix.colors.withHashtag; {
           mPrimary = base0D;
@@ -65,5 +81,4 @@ in
         };
       };
 }
-
 

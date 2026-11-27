@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 
-gowall convert --dir ~/Pictures/Wallpaper/oriz/ -t stylix1 --output ~/Pictures/wall/Monitor1
-gowall convert --dir ~/Pictures/Wallpaper/vert/ -t stylix1 --output ~/Pictures/wall/Monitor2
+set -euo pipefail
 
-echo fatto!
+pictures_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}"
+gowall_bin="${GOWALL_BIN:-gowall}"
+
+mkdir -p "$pictures_dir/wall/Monitor1" "$pictures_dir/wall/Monitor2"
+"$gowall_bin" convert --dir "$pictures_dir/Wallpaper/oriz" -t stylix1 --output "$pictures_dir/wall/Monitor1"
+"$gowall_bin" convert --dir "$pictures_dir/Wallpaper/vert" -t stylix1 --output "$pictures_dir/wall/Monitor2"
