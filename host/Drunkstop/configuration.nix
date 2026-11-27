@@ -30,6 +30,7 @@
       ../../modules/services/homer.nix
       ../../modules/services/jellyfin.nix
       ../../modules/services/copyparty.nix
+      ../../modules/services/roulette.nix
       ../../modules/services/sunshine.nix
       ../../modules/services/hamachi.nix
       ../../modules/services/gameserver.nix

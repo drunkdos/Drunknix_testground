@@ -1,26 +1,24 @@
+{ inputs, ... }:
 
-  { pkgs, src }:
+{
+  imports = [ inputs.serie-roulette.nixosModules.default ];
 
-  pkgs.buildNpmPackage {
-    pname = "serie-roulette";
-    version = "0.1.0";
+  services.serieRoulette = {
+    enable = true;
+    port = 9010;
+    host = "127.0.0.1";
+    openFirewall = false;
+    environmentFile = "/home/drunk/.ssh/serie-roulette.env";
+  };
 
-    inherit src;
-
-    npmDepsHash = pkgs.lib.fakeHash;
-    npmBuildScript = "build";
-
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-
-    installPhase = ''
-      runHook preInstall
-
-      mkdir -p $out/lib/serie-roulette
-      cp -r dist server.mjs $out/lib/serie-roulette/
-
-      makeWrapper ${pkgs.nodejs_22}/bin/node $out/bin/serie-roulette \
-        --add-flags "$out/lib/serie-roulette/server.mjs"
-
-      runHook postInstall
+  services.caddy = {
+    virtualHosts."serie.drunk.ddns.net".extraConfig = ''
+        reverse_proxy 127.0.0.1:9010
+            header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        }
     '';
-  }
+    };
+}
