@@ -1,5 +1,13 @@
 { lib, pkgs, inputs, userSettings, stylix,config,... }:
 
+let
+  colors = config.lib.stylix.colors.withHashtag;
+  solidBackground = pkgs.writeText "stylix-sddm-background.svg" ''
+    <svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">
+      <rect width="1" height="1" fill="${colors.base00}"/>
+    </svg>
+  '';
+in
 
 {
 
@@ -16,10 +24,11 @@
 
   environment.systemPackages = [(
   pkgs.sddm-astronaut.override {
-    themeConfig = with config.lib.stylix.colors.withHashtag; {
+    themeConfig = with colors; {
       Font = "JetBrainsMono";
       FontSize = "12";
-      Background = "";
+      # An empty value makes Astronaut fall back to its bundled wallpaper.
+      Background = "${solidBackground}";
           CropBackground = "false";
           BackgroundHorizontalAlignment = "center";
           BackgroundVerticalAlignment = "center";
