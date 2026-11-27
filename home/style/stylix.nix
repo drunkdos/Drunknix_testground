@@ -98,6 +98,8 @@ in
 
   gtk = {
     enable = true;
+    # Plasma owns ~/.gtkrc-2.0; avoid recurring Home Manager backup conflicts.
+    gtk2.enable = false;
     colorScheme = "dark";
     gtk3.extraConfig = {
       Settings = ''
