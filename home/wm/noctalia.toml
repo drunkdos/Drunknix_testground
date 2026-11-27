@@ -1,0 +1,493 @@
+[accessibility]
+ui_scale = 1.1000000089406967
+
+[bar]
+order = [ "top" ]
+
+    [bar.top]
+    border = "primary"
+    border_width = 2.0
+    capsule_border = "primary"
+    capsule_fill = "on_primary"
+    capsule_opacity = 0.89999997988343239
+    capsule_padding = 9.0
+    capsule_radius = 8
+    capsule_thickness = 0.70999998785555363
+    center = [ "todo", "clock", "media" ]
+    end = [ "tray", "notifications", "group:g1", "network", "bluetooth", "session" ]
+    font_scale = 1.4399999752640724
+    font_weight = 400
+    margin_edge = 3
+    margin_ends = 166
+    padding = 12
+    panel_overlap = 3
+    scale = 1.0500000081956387
+    start = [ "control-center", "group:g2", "workspaces", "active_window" ]
+    thickness = 38
+    widget_spacing = 14
+
+        [bar.top.dead_zone.actions]
+        middle = "settings-toggle"
+
+        [bar.top.monitor.DP-2]
+        center = [ "todo", "clock" ]
+        scale = 1.1000000089406967
+
+            [[bar.top.monitor.DP-2.capsule_group]]
+            accordion = false
+            accordion_direction = "end"
+            border = "secondary"
+            border_width = 1.0
+            enabled = true
+            fill = "on_primary"
+            foreground = "secondary"
+            id = "g2"
+            members = [ "launcher", "wallpaper", "bar" ]
+            opacity = 0.89999997615814209
+            padding = 14.0
+            radius = 8.0
+
+            [[bar.top.monitor.DP-2.capsule_group]]
+            accordion = true
+            accordion_direction = "start"
+            border = "secondary"
+            border_width = 1.0
+            enabled = true
+            fill = "on_primary"
+            foreground = "secondary"
+            id = "g1"
+            members = [ "volume", "input_volume" ]
+            opacity = 0.89999997615814209
+            padding = 9.0
+            radius = 8.0
+
+        [[bar.top.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border = "secondary"
+        border_width = 1.0
+        enabled = true
+        fill = "on_primary"
+        foreground = "secondary"
+        id = "g1"
+        members = [ "volume", "input_volume" ]
+        opacity = 0.89999997615814209
+        padding = 9.0
+        radius = 8.0
+
+        [[bar.top.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "secondary"
+        border_width = 1.0
+        enabled = true
+        fill = "on_primary"
+        foreground = "secondary"
+        id = "g2"
+        members = [ "launcher", "wallpaper", "bar" ]
+        opacity = 0.89999997615814209
+        padding = 14.0
+        radius = 8.0
+
+[brightness]
+enable_ddcutil = true
+sync_all_monitors = true
+
+[calendar]
+
+[control_center]
+hidden_tabs = [ "monitor", "network" ]
+width = 650
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "system"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 400.0
+    box_width = 384.0
+    cx = 224.0
+    cy = 1200.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "calendar"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = true
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 12
+        show_events = false
+        show_week_numbers = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 288.0
+    box_width = 656.0
+    cx = 2208.0
+    cy = 1312.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        background_color = "primary"
+        clock_style = "digital"
+
+[dock]
+border = "primary"
+border_width = 2.0
+icon_size = 36
+item_spacing = 3
+position = "right"
+radius_bottom_right = 0
+radius_top_right = 0
+reserve_space = false
+show_dots = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+address = "italy, Montalbano Jonico"
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 912.0
+    cx = 1280.0
+    cy = 1070.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 720.0
+    cy = 2236.444580078125
+    output = "DP-2"
+    placement_height = 2560.0
+    placement_width = 1440.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 626.0
+    cy = 1185.0
+    output = "WL-1"
+    placement_height = 1367.0
+    placement_width = 1252.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 368.0
+    box_width = 1088.0
+    cx = 1280.0
+    cy = 624.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        format = "{:%H:%M:%S}"
+        shadow = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 144.0
+    box_width = 288.0
+    cx = 896.0
+    cy = 776.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = -0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+
+[notification]
+history_retention_hours = 8
+monitors = [ "DP-2" ]
+scale = 1.0500000081956387
+
+[osd]
+background_opacity = 0.99999997764825821
+scale = 1.1000000089406967
+
+    [osd.kinds]
+    lock_keys = false
+
+[plugin_settings."nightwatch75/todo"]
+panel_open_near_click = false
+panel_position = "center"
+sound_on_complete = true
+
+[plugin_settings."noctalia/umbriel-companion"]
+panel_open_near_click = false
+
+[plugins]
+enabled = [ "noctalia/umbriel-companion", "nightwatch75/todo" ]
+
+[shell]
+avatar_path = "/home/drunk/Pictures/Avatar_blank.png"
+clipboard_confirm_clear_history = false
+font_family = "JetBrainsMono Nerd Font Propo"
+panel_anchor_bar = "top"
+polkit_agent = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.animation]
+    speed = 1.2500000186264515
+
+    [shell.launcher]
+    app_grid = true
+
+    [shell.panel]
+    border_color = "primary"
+    border_width = 2.0
+    clipboard_placement = "attached"
+    floating_offset = 30
+    launcher_placement = "attached"
+    open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+
+    [shell.screen_corners]
+    enabled = true
+    size = 12
+
+    [shell.screenshot]
+    confirm_region = true
+    directory = "/home/drunk/Pictures/Screenshots"
+    save_to_file = false
+
+    [shell.session]
+    grid = true
+    grid_columns = 1
+
+    [shell.shadow]
+    direction = "center"
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Tokyo Night Storm"
+custom_palette = "stylix"
+mode = "auto"
+source = "custom"
+wallpaper_scheme = "muted"
+
+    [theme.templates]
+    builtin_ids = [ "umbriel" ]
+    community_ids = [ "discord" ]
+
+[wallpaper]
+directory = "/home/drunk/Pictures/gowall"
+per_monitor_directories = true
+
+    [wallpaper.automation]
+    enabled = true
+    recursive = false
+
+    [wallpaper.default]
+    path = "/home/drunk/Pictures/gowall/cluts/stylix1_38b83dbcf55d70d0.png"
+
+    [wallpaper.last]
+    path = "/home/drunk/Pictures/wall/Monitor1/wallhaven-jedm8y_2560x1440.png"
+
+    [wallpaper.monitor.DP-1]
+    directory = "/home/drunk/Pictures/wall/Monitor1"
+
+    [wallpaper.monitor.DP-2]
+    directory = "/home/drunk/Pictures/wall/Monitor2"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/drunk/Pictures/wall/Monitor1/wallhaven-jedm8y_2560x1440.png"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/drunk/Pictures/wall/Monitor2/wallhaven-5grqo7_1440x2560.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/drunk/Pictures/wall/Monitor1/wallhaven-jedm8y_2560x1440.png"
+    theme_mode = "auto"
+
+[widget.active_window]
+font_scale = 0.90000000000000013
+scale = 0.90000000000000013
+
+[widget.bar]
+enable_scroll = false
+font_scale = 0.82000000000000006
+scroll_cycles_layout = false
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bluetooth]
+color = "tertiary"
+
+[widget.brightness]
+enabled = false
+
+[widget.clock]
+anchor = true
+capsule = true
+capsule_border = "tertiary"
+capsule_foreground = "tertiary"
+capsule_padding = 10
+font_weight = 600
+format = "{:%H:%M:%S}"
+scale = 1.1000000000000001
+
+[widget.control-center]
+capsule = true
+capsule_border = "tertiary"
+color = "tertiary"
+glyph = "robot"
+
+    [widget.control-center.actions]
+    right = "exec umbriel msg overview-toggle"
+
+[widget.media]
+anchor = true
+font_scale = 0.8600000000000001
+hide_when_no_media = true
+show_progress = true
+
+[widget.network]
+color = "tertiary"
+show_label = false
+
+[widget.session]
+color = "error"
+
+[widget.todo]
+count_mode = "pending"
+show_label = false
+type = "nightwatch75/todo:todo"
+
+[widget.tray]
+drawer = true
+pinned = [ "KeePassXC", "Vesktop", "serein" ]
+scale = 0.90000000000000013
+
+[widget.volume.actions]
+back = "settings-open-widget"
+forward = "exec /home/drunk/.config/noctalia/sink.sh"
+middle = "exec pavucontrol-qt"
+
+[widget.workspaces]
+active_pill_size = 2.5
+font_weight = 600
