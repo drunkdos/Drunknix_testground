@@ -2,14 +2,8 @@
 {
   imports = [
   #  ../animesaturn.nix
-  #  ./zen.nix
+    ./zen.nix
   ];
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-
-  # Disabled temporarily: keep AnimeSaturn separate to avoid its build cost.
-  # programs.animesaturn-downloader.enable = true;
 
   services.desktopManager.plasma6.enable = true;
 

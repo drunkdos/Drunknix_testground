@@ -12,22 +12,12 @@
 
   users.groups.drunkserver = {};
 
-  # 2. Definizione del gruppo per la condivisione dei media
-  # Assicurati che il tuo utente principale (Drunk) sia anch'esso in questo gruppo
+  imports = [
+    ../animesaturn.nix
+  ];
 
+  programs.animesaturn-downloader.enable = true;
 
-  # Esempio: assicurati che l'utente Drunk sia nel gruppo mediaaccess
-  # (Se l'utente Drunk è definito altrove, aggiungi la linea 'extraGroups = [ "mediaaccess" ];' alla sua definizione)
-  # Se l'utente 'Drunk' non è definito in questo modulo, ignorare questo blocco commentato.
-  # users.users.Drunk = {
-  #   extraGroups = [ "mediaaccess" ];
-  #   # ... altre configurazioni del tuo utente principale
-  # };
-
-  # 3. Configurazione dei servizi Servarr e qBittorrent
-  # Tutti i servizi vengono eseguiti sotto l'utente 'drunkserver'
-
-  # 1. Definizione dell'utente e del gruppo dedicati per i servizi
   services.prowlarr = {
     enable = true;
     package = pkgs-unstable.prowlarr;
