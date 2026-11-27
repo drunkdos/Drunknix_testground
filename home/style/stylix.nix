@@ -67,7 +67,7 @@ in
     ".config/waybar/color.css".text = import ./waybar-colors.nix {
       colors = config.lib.stylix.colors.withHashtag;
     };
-    ".config/vesktop/themes/mystylix.theme.css".text = import ./vesktop.nix {
+    ".config/vesktop/themes/noctalia-stylix.theme.css".text = import ./vesktop.nix {
       inherit (config.lib.stylix) colors;
       inherit (config.stylix) fonts;
     };
