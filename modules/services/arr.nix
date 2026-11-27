@@ -21,45 +21,45 @@
   services.prowlarr = {
     enable = true;
     package = pkgs-unstable.prowlarr;
-    openFirewall = true;
+    openFirewall = false;
   };
 
   services.sonarr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
   };
 
   services.radarr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
   };
 
   services.lidarr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
     };
 
   services.bazarr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
     };
 
   services.seerr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
   };
 
   services.qbittorrent = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
     };
@@ -67,7 +67,7 @@
   services.jackett = {
     enable = true;
     package = pkgs-unstable.jackett;
-    openFirewall = true;
+    openFirewall = false;
     user = "drunkserver";
     group = "drunkserver";
     port = 9117;
@@ -75,6 +75,6 @@
 
   services.flaresolverr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
   };
 }
