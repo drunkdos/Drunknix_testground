@@ -1,13 +1,10 @@
-#+title: My Themes
-#+author: Emmet
+#+title: Themes
 
-Inside this directory are all of my themes!
+The two kinds of visual assets are deliberately independent:
 
-Each theme directory stores a few relevant files:
-- =${theme-name}.yaml= - This stores all 16 colors for the theme
-- =backgroundurl.txt= - A direct link to the wallpaper associated with the theme
-- =backgroundsha26.txt= - =sha256sum= of the wallpaper
-- =polarity.txt= - Whether or not the background is =light= or =dark=
-- =${theme-name}.png= - A screenshot of the theme for previewing purposes
+- =palettes/= contains Base16 YAML palettes used by Stylix.
+- =wallpapers/= contains the personal wallpaper collection used by Gowall.
 
-Look at any of the directories here for more info!
+The selected palette and its polarity are declared in the relevant user
+settings. Wallpapers are not tied to a palette and are never fetched during a
+Nix build.

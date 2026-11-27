@@ -1,10 +1,7 @@
 { config, lib, pkgs, inputs, userSettings, stylix, ... }:
 
 let
-  themePath = "../../../themes"+("/"+userSettings.theme+"/"+userSettings.theme)+".yaml";
-  themePolarity = lib.removeSuffix "\n" (builtins.readFile (./. + "../../../themes"+("/"+userSettings.theme)+"/polarity.txt"));
-  backgroundUrl = lib.removeSuffix "\n" (builtins.readFile (./. + "../../../themes"+("/"+userSettings.theme)+"/backgroundurl.txt"));
-  backgroundSha256 = lib.removeSuffix "\n" (builtins.readFile (./. + "../../../themes/"+("/"+userSettings.theme)+"/backgroundsha256.txt"));
+  themePath = "../../../themes/palettes/${userSettings.theme}.yaml";
 
 in
 {
@@ -15,11 +12,7 @@ in
   home.file.".currenttheme".text = userSettings.theme;
   stylix.enable = true;
   stylix.autoEnable = true;
-  stylix.polarity = themePolarity;
-  stylix.image = pkgs.fetchurl {
-    url = backgroundUrl;
-    sha256 = backgroundSha256;
-  };
+  stylix.polarity = userSettings.polarity;
   stylix.base16Scheme = ./. + themePath;
 
   stylix.targets = {

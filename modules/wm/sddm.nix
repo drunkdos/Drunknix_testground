@@ -19,7 +19,7 @@
     themeConfig = with config.lib.stylix.colors.withHashtag; {
       Font = "JetBrainsMono";
       FontSize = "12";
-      Background = "${config.stylix.image}";
+      Background = "";
           CropBackground = "false";
           BackgroundHorizontalAlignment = "center";
           BackgroundVerticalAlignment = "center";

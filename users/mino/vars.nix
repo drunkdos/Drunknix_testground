@@ -3,6 +3,7 @@
   name = "Mino";
   email = "drunkdos.97@gmail.com";
   theme = "nord";
+  polarity = "dark";
 
   font = {
     name = "JetBrainsMonoNerdFont";

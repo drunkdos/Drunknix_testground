@@ -63,7 +63,7 @@
       };
 
     mkUserSettings = pkgs: user: {
-      inherit (user) name username theme;
+      inherit (user) name username theme polarity;
       email = user.email or null;
       font = if user ? font then user.font.name else null;
       fontPkg = if user ? font then lib.getAttrFromPath user.font.packagePath pkgs else null;
