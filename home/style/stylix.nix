@@ -78,7 +78,7 @@ in
    };
 
   home.activation.generateStylixWallpapers =
-    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       palette_stamp="$HOME/.cache/gowall/stylix-palette"
       if [ ! -f "$palette_stamp" ] \
         || [ "$(cat "$palette_stamp")" != "${paletteFingerprint}" ]; then
