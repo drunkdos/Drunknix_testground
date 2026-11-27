@@ -1,12 +1,19 @@
 { colors, fonts }:
+let
+  cssFontNames = {
+    JetBrainsMonoNerdFont = "JetBrainsMono Nerd Font";
+    JetBrainsMonoNerdFontMono = "JetBrainsMono Nerd Font Mono";
+  };
+  cssFontName = name: cssFontNames.${name} or name;
+in
 ''
   ${builtins.readFile ./vesktop-noctalia.css}
 
   /* Palette and font injected by Stylix.  Keep this after the upstream
      Noctalia/Midnight template so every base16 scheme overrides its defaults. */
   body {
-    --font: '${fonts.sansSerif.name}';
-    --code-font: '${fonts.monospace.name}';
+    --font: '${cssFontName fonts.sansSerif.name}';
+    --code-font: '${cssFontName fonts.monospace.name}';
   }
 
   :root {
