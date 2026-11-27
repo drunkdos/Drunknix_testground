@@ -17,8 +17,11 @@
       ];
 
     config = {
-      common = {
+      umbriel = {
+        default = [ "umbriel" "kde" ];
+        "org.freedesktop.impl.portal.Settings" = "kde";
         "org.freedesktop.impl.portal.FileChooser" = "kde";
+        "org.freedesktop.impl.portal.Lockdown" = "gtk";
       };
     };
   };

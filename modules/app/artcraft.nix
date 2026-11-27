@@ -12,7 +12,5 @@
     apps.wordcraft.enable = true;
     apps.deckcraft.enable = true;
     apps.gridcraft.enable = true;
-    apps.cadcraft.enable = true;
-    apps.soundcraft.enable = true;
   };
 }

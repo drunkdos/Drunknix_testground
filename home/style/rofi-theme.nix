@@ -1,112 +1,94 @@
-* {
-   bg-col:  #{{base00-hex}};
-    bg-col-light: #{{base00-hex}};
-    border-col: #{{base0D-hex}};
-    selected-col: #{{base02-hex}};
-    blue: #{{base0D-hex}};
-    fg-col: #{{base05-hex}};
-    fg-col2: #{{base0D-hex}};
-    grey: #{{base07-hex}};
+{ colors }:
+
+''
+  * {
+    bg-col: ${colors.base00};
+    bg-col-light: ${colors.base00};
+    border-col: ${colors.base0D};
+    selected-col: ${colors.base02};
+    blue: ${colors.base0D};
+    fg-col: ${colors.base05};
+    fg-col2: ${colors.base0D};
+    grey: ${colors.base07};
 
     width: 600;
     font: "JetBrainsMono Nerd Font 14";
-}
+  }
 
-element-text, element-icon , mode-switcher {
+  element-text, element-icon, mode-switcher {
     background-color: inherit;
-    text-color:       inherit;
-}
+    text-color: inherit;
+  }
 
-window {
+  window {
     height: 360px;
     border: 2px;
     border-color: @border-col;
     border-radius: 8px;
     background-color: @bg-col;
-}
+  }
 
-mainbox {
-    background-color: @bg-col;
-}
+  mainbox { background-color: @bg-col; }
 
-inputbar {
-    children: [prompt,entry];
+  inputbar {
+    children: [prompt, entry];
     background-color: @bg-col;
     border-radius: 5px;
     padding: 2px;
-}
+  }
 
-prompt {
+  prompt {
     background-color: @blue;
     padding: 6px;
     text-color: @bg-col;
     border-radius: 3px;
     margin: 20px 0px 0px 20px;
-}
+  }
 
-textbox-prompt-colon {
-    expand: false;
-    str: ":";
-}
+  textbox-prompt-colon { expand: false; str: ":"; }
 
-entry {
+  entry {
     padding: 6px;
     margin: 20px 0px 0px 10px;
     text-color: @fg-col;
     background-color: @bg-col;
-}
+  }
 
-listview {
+  listview {
     border: 0px 0px 0px;
     padding: 6px 0px 0px;
     margin: 10px 0px 0px 20px;
     columns: 2;
     lines: 5;
     background-color: @bg-col;
-}
-
-element {
-    padding: 5px;
-    background-color: @bg-col;
-    text-color: @fg-col  ;
-}
-
-element-icon {
-    size: 25px;
-}
-
-element selected {
-    background-color:  @selected-col ;
-    text-color: @fg-col2  ;
-}
-
-mode-switcher {
-    spacing: 0;
   }
 
-button {
+  element { padding: 5px; background-color: @bg-col; text-color: @fg-col; }
+  element-icon { size: 25px; }
+  element selected { background-color: @selected-col; text-color: @fg-col2; }
+  mode-switcher { spacing: 0; }
+
+  button {
     padding: 10px;
     background-color: @bg-col-light;
     text-color: @grey;
-    vertical-align: 0.5; 
+    vertical-align: 0.5;
     horizontal-align: 0.5;
-}
+  }
 
-button selected {
-  background-color: @bg-col;
-  text-color: @blue;
-}
+  button selected { background-color: @bg-col; text-color: @blue; }
 
-message {
+  message {
     background-color: @bg-col-light;
     margin: 2px;
     padding: 2px;
     border-radius: 5px;
-}
+  }
 
-textbox {
+  textbox {
     padding: 6px;
     margin: 20px 0px 0px 20px;
     text-color: @blue;
     background-color: @bg-col-light;
-}
+  }
+''

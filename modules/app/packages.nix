@@ -8,7 +8,8 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
-  programs.animesaturn-downloader.enable = true;
+  # Disabled temporarily: keep AnimeSaturn separate to avoid its build cost.
+  # programs.animesaturn-downloader.enable = true;
 
   services.desktopManager.plasma6.enable = true;
 

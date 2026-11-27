@@ -8,7 +8,7 @@
     droidcam
       ])
  ++ (with pkgs-unstable; [
-     qtscrcpy
+
       ]);
 
 }

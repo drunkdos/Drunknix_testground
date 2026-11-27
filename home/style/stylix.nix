@@ -8,10 +8,8 @@ let
 
 in
 {
-
   imports = [
-   ./vesktop.nix
-
+    ./papirus.nix
   ];
 
   home.file.".currenttheme".text = userSettings.theme;
@@ -25,17 +23,21 @@ in
   stylix.base16Scheme = ./. + themePath;
 
   stylix.targets = {
-  fuzzel.enable = false;
-  vesktop.enable = false;
-  MYvesktop.enable = true;
+    fuzzel.enable = false;
+    vesktop.enable = false;
   };
 
   stylix.fonts = {
+    sizes = {
+      applications = 12;
+      desktop = 10;
+      popups = 10;
+      terminal = 11;
+    };
     emoji = {
       name = "Noto Emoji";
       package = pkgs.noto-fonts-color-emoji;
     };
-    sizes.terminal = 11;
   } // lib.optionalAttrs (userSettings.font != null) {
     monospace = {
       name = userSettings.font + "Mono";
@@ -52,37 +54,36 @@ in
   };
 
   home.file = {
-   ".config/stylix/color.css".source = config.lib.stylix.colors {
-      template = builtins.readFile ./color.css.mustache;
-      extension = ".css";
-
+    ".config/stylix/color.css".text = import ./color.nix {
+      colors = config.lib.stylix.colors.withHashtag;
     };
-    ".config/hypr/hyprcolor.conf".source = config.lib.stylix.colors {
-      template = builtins.readFile ./hyprcolor.conf.mustache;
-      extension = ".conf";
+    ".config/hypr/hyprcolor.conf".text = import ./hyprcolor.nix {
+      colors = config.lib.stylix.colors.withHashtag;
     };
-     ".local/share/rofi/themes/rofi.rasi".source = config.lib.stylix.colors {
-      template = builtins.readFile ./rofi.rasi.mustache;
-      extension = ".rasi";
+    ".local/share/rofi/themes/rofi.rasi".text = import ./rofi-theme.nix {
+      colors = config.lib.stylix.colors.withHashtag;
     };
-     ".config/gowall/config.yml".source = config.lib.stylix.colors {
-      template = builtins.readFile ./gowal-config.yml.mustache;
-      extension = ".yml";
+    ".config/gowall/config.yml".text = import ./gowall-config.nix {
+      colors = config.lib.stylix.colors.withHashtag;
     };
-     ".config/waybar/color.css".source = config.lib.stylix.colors {
-      template = builtins.readFile ./waybar-colors.css.mustache;
-      extension = ".css";
+    ".config/waybar/color.css".text = import ./waybar-colors.nix {
+      colors = config.lib.stylix.colors.withHashtag;
+    };
+    ".config/vesktop/themes/mystylix.theme.css".text = import ./vesktop.nix {
+      inherit (config.lib.stylix) colors;
+      inherit (config.stylix) fonts;
     };
 
    };
 
 
- stylix.icons = {
-      enable = true;
-      package = pkgs.papirus-icon-theme;
-      dark = "Papirus-Dark";
-      light = "Papirus-Light";
- };
+  home.activation.setKdeIconTheme =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 \
+        --file kdeglobals \
+        --group Icons \
+        --key Theme ${config.stylix.icons.dark}
+    '';
 
 #    stylix.icons = {
 #      dark = "breeze-dark"; # used

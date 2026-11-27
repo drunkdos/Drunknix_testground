@@ -20,6 +20,12 @@ in
   };
   stylix.base16Scheme = ./. + themePath;
   stylix.fonts = {
+    sizes = {
+      applications = 12;
+      desktop = 10;
+      popups = 10;
+      terminal = 12;
+    };
     monospace = {
       name = userSettings.font;
       package = userSettings.fontPkg;
