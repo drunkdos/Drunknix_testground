@@ -7,7 +7,6 @@
       extraGroups = [ "networkmanager" "wheel" "openrazer" "audio" ];
       homeModules = [
         ../../users/drunk/home.nix
-        ./home.nix
       ];
     };
 

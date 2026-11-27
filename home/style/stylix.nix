@@ -58,9 +58,6 @@ in
     ".config/stylix/color.css".text = import ./color.nix {
       colors = config.lib.stylix.colors.withHashtag;
     };
-    ".config/hypr/hyprcolor.conf".text = import ./hyprcolor.nix {
-      colors = config.lib.stylix.colors.withHashtag;
-    };
     ".local/share/rofi/themes/rofi.rasi".text = import ./rofi-theme.nix {
       colors = config.lib.stylix.colors.withHashtag;
     };
@@ -130,10 +127,6 @@ in
 
   home.pointerCursor = lib.mkIf (userSettings.cursor != null) {
     enable = true;
-    hyprcursor = {
-      enable = true;
-      size = userSettings.cursorSize;
-    };
   };
 
    home.packages = with pkgs; [

@@ -14,14 +14,12 @@
       ../../modules/hardware/pipewire.nix
       ../../modules/hardware/nvidia-offload.nix
       ../../modules/style/stylix.nix
-      ../../modules/wm/hypland.nix
       ../../modules/app/packages.nix
       ../../modules/app/shell.nix
       ../../modules/wm/sddm.nix
       ../../modules/services/hamachi.nix
       ../../modules/app/games.nix
       ../../modules/app/flatpak.nix
-      ../../modules/wm/niri.nix
 
       ];
 
@@ -66,21 +64,6 @@
    dates = "weekly";
    persistent = true;
    };
-
-#  #Portals # Testing Home manager Portals
-#   xdg.portal = {
-#   enable = true;
-#   extraPortals = with pkgs; [
-#     xdg-desktop-portal-wlr
-#     xdg-desktop-portal-gtk
-#     kdePackages.xdg-desktop-portal-kde
-#     ];
-#   config = {
-#     # example with hyprland
-#     hyprland.preferred = [ "hyprland" "gtk" ];
-#   };
-# };
-
 
   hardware.bluetooth.enable = true;
 
