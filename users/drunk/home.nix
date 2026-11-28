@@ -1,4 +1,4 @@
-{ userSettings, ... }:
+{ pkgs, pkgs-unstable, userSettings, ... }:
 
 {
   imports = [
@@ -9,6 +9,16 @@
   home.username = userSettings.username;
   home.homeDirectory = "/home/${userSettings.username}";
   home.stateVersion = "24.05";
+
+  home.packages = (with pkgs; [
+    lxqt.pavucontrol-qt
+    keepassxc
+    mpv
+    kdePackages.kate
+  ]) ++ (with pkgs-unstable; [
+    vesktop
+    orca-slicer
+  ]);
 
   programs.git = {
     enable = true;

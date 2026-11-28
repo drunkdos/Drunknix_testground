@@ -129,10 +129,4 @@ in
     enable = true;
   };
 
-   home.packages = with pkgs; [
-    libsForQt5.qt5ct
-    kdePackages.qt6ct
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-  ];
 }

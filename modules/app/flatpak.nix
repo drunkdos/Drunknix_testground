@@ -43,6 +43,14 @@
         XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons:~/.icons:ro";
       };
     };
+    "com.obsproject.Studio" = {
+      Environment = {
+        # Do not load host Qt plugins into Flatpak's incompatible Qt runtime.
+        QT_PLUGIN_PATH = "";
+        QT_QPA_PLATFORMTHEME = "";
+        QT_STYLE_OVERRIDE = "";
+      };
+    };
   };
 
   services.flatpak.enable = true;

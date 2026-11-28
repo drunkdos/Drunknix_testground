@@ -25,10 +25,6 @@
   with pkgs; [
   #stable packages
   #System App
-    bluez
-    bluejay
-    pulseaudio #FOR COMMAND
-    lxqt.pavucontrol-qt #FOR GUI
     kdePackages.partitionmanager
     kdePackages.kirigami
     kdePackages.dolphin
@@ -38,26 +34,10 @@
     kdePackages.knewstuff
     kdePackages.qtmultimedia
 
-  #User App
-    keepassxc
-    mpv
-    kdePackages.kate
-    kitty
-    amule
     chromium
-
-  #THEMING
-    libsForQt5.qt5ct
-    kdePackages.qt6ct
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-  ])
- ++
-  #unstable packages
-    (with pkgs-unstable; [
-    vesktop
-    orca-slicer
- ]);
+    amule
+  ]) ++ (with pkgs-unstable; [
+  ]);
 
 
 
