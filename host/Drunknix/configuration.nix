@@ -17,7 +17,6 @@
       ../../modules/app/packages.nix
       ../../modules/app/shell.nix
       ../../modules/wm/sddm.nix
-      ../../modules/wm/aerothemeplasma.nix
       ../../modules/services/hamachi.nix
       ../../modules/app/games.nix
       ../../modules/app/flatpak.nix

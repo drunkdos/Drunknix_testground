@@ -16,10 +16,6 @@
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
-    aerothemeplasma-nix = {
-      url = "github:nyakase/aerothemeplasma-nix/26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-src.url = "github:joegoldin/zen-bonsai-browser/dev";
     copyparty.url = "github:9001/copyparty";

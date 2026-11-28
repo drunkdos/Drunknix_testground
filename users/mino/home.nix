@@ -1,7 +1,9 @@
 { userSettings, ... }:
 
 {
-  stylix.enable = false;
+  imports = [
+    ../../home/style/stylix.nix
+  ];
 
   home.username = userSettings.username;
   home.homeDirectory = "/home/${userSettings.username}";
