@@ -33,6 +33,8 @@
     kdePackages.ark
     kdePackages.knewstuff
     kdePackages.qtmultimedia
+    kdePackages.kcalc
+    kdePackages.kolourpaint
 
     chromium
     amule
